@@ -1,0 +1,6 @@
+{
+  "name": "MakeChat",
+  "description": "Connect Simply. Chat Freely. A modern Android messaging app with an original MakeChat brand identity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

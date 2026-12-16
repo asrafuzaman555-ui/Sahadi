@@ -1,0 +1,81 @@
+{
+  "_notice": "REFERENCE BLUEPRINT ONLY — Firebase setup was declined by the user; no live Firestore project or collections are provisioned.",
+  "entities": {
+    "users": {
+      "description": "Core Firebase Auth phone identity record.",
+      "fields": { "uid": "string", "phoneE164": "string", "createdAt": "timestamp", "status": "string" }
+    },
+    "user_profiles": {
+      "description": "Public/privacy-filtered user profile.",
+      "fields": { "uid": "string", "displayName": "string", "username": "string", "about": "string", "avatarUrl": "string?", "isOnline": "boolean", "lastSeenAt": "timestamp" }
+    },
+    "contacts": {
+      "description": "User phonebook edges (owner subcollection).",
+      "fields": { "ownerUid": "string", "contactUid": "string?", "phoneE164": "string", "displayName": "string", "isRegistered": "boolean" }
+    },
+    "conversations": {
+      "description": "Direct or group chat thread metadata.",
+      "fields": { "id": "string", "type": "direct|group|community_announcement", "memberUids": "string[]", "adminUids": "string[]", "lastMessageText": "string", "lastMessageAt": "timestamp", "adminOnlyMessages": "boolean" }
+    },
+    "conversation_members": {
+      "description": "Per-member mute, archive, pin, and unread counter state.",
+      "fields": { "conversationId": "string", "uid": "string", "role": "admin|moderator|member", "unreadCount": "number", "isMuted": "boolean", "isArchived": "boolean", "isPinned": "boolean" }
+    },
+    "messages": {
+      "description": "Immutable/editable chat messages scoped by conversation.",
+      "fields": { "id": "string", "conversationId": "string", "senderUid": "string", "type": "text|image|video|voice|document|location|poll|sticker", "body": "string", "mediaPath": "string?", "replyToId": "string?", "reactions": "map", "isEdited": "boolean", "isPinned": "boolean", "isDeletedForEveryone": "boolean", "createdAt": "timestamp" }
+    },
+    "message_receipts": {
+      "description": "Per-recipient delivery and read receipt timestamps.",
+      "fields": { "messageId": "string", "recipientUid": "string", "deliveredAt": "timestamp?", "readAt": "timestamp?" }
+    },
+    "groups": {
+      "description": "Group profile, invite token, and admin policies.",
+      "fields": { "groupId": "string", "title": "string", "description": "string", "inviteToken": "string", "adminOnlyMessages": "boolean", "createdBy": "string" }
+    },
+    "group_members": {
+      "description": "Group participant roster and permissions.",
+      "fields": { "groupId": "string", "uid": "string", "role": "admin|moderator|member", "joinedAt": "timestamp" }
+    },
+    "statuses": {
+      "description": "24-hour expiring status updates.",
+      "fields": { "id": "string", "authorUid": "string", "caption": "string", "mediaPath": "string?", "visibility": "everyone|contacts|selected", "allowedUids": "string[]", "createdAt": "timestamp", "expiresAt": "timestamp" }
+    },
+    "status_views": {
+      "description": "Viewer receipts for 24h status stories.",
+      "fields": { "statusId": "string", "viewerUid": "string", "viewedAt": "timestamp" }
+    },
+    "communities": {
+      "description": "Parent community linking announcement and topic groups.",
+      "fields": { "id": "string", "name": "string", "description": "string", "adminUids": "string[]", "groupIds": "string[]", "memberCount": "number" }
+    },
+    "calls": {
+      "description": "WebRTC SDP signaling session & call log record.",
+      "fields": { "callId": "string", "callerUid": "string", "calleeUid": "string", "isVideo": "boolean", "status": "ringing|active|ended|missed", "sdpOffer": "string?", "sdpAnswer": "string?", "createdAt": "timestamp" }
+    },
+    "notifications": {
+      "description": "User notification inbox & FCM delivery tracking.",
+      "fields": { "id": "string", "uid": "string", "title": "string", "body": "string", "category": "string", "isRead": "boolean", "createdAt": "timestamp" }
+    },
+    "blocked_users": {
+      "description": "Per-user block list enforced in rules and messaging.",
+      "fields": { "ownerUid": "string", "blockedUid": "string", "createdAt": "timestamp" }
+    },
+    "reports": {
+      "description": "Abuse and spam moderation reports (admin-readable only).",
+      "fields": { "id": "string", "reporterUid": "string", "targetId": "string", "targetType": "USER|GROUP", "reason": "string", "status": "open|reviewed", "createdAt": "timestamp" }
+    },
+    "user_settings": {
+      "description": "Synced privacy, notification, theme, and language preferences.",
+      "fields": { "uid": "string", "lastSeenVisibility": "string", "profilePhotoVisibility": "string", "readReceiptsEnabled": "boolean", "language": "string" }
+    },
+    "encryption_public_keys": {
+      "description": "Public identity and prekey bundles for Signal-style E2EE.",
+      "fields": { "uid": "string", "deviceId": "string", "identityPublicKeyB64": "string", "signedPreKeyB64": "string", "updatedAt": "timestamp" }
+    },
+    "device_sessions": {
+      "description": "Authenticated devices & FCM registration tokens.",
+      "fields": { "uid": "string", "deviceId": "string", "fcmToken": "string", "platform": "android", "lastActiveAt": "timestamp" }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+rules_version = '2';
+// REFERENCE TEMPLATE ONLY — Firebase Storage was declined by the user; NOT DEPLOYED.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /avatars/{uid}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == uid &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+    }
+
+    match /chat_media/{conversationId}/{senderUid}/{fileName} {
+      allow read: if isSignedIn(); // Enforce signed URL or Firestore member check in Cloud Function
+      allow write: if isSignedIn() && request.auth.uid == senderUid &&
+        request.resource.size < 25 * 1024 * 1024 &&
+        (request.resource.contentType.matches('image/.*') ||
+         request.resource.contentType.matches('video/.*') ||
+         request.resource.contentType.matches('audio/.*') ||
+         request.resource.contentType == 'application/pdf');
+    }
+
+    match /status_media/{uid}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == uid &&
+        request.resource.size < 15 * 1024 * 1024;
+    }
+  }
+}

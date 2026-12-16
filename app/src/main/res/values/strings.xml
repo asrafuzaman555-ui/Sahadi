@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">MakeChat</string>
+    <string name="app_name_bn">মেকচ্যাট</string>
+    <string name="app_tagline">Connect Simply. Chat Freely.</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_updates">Updates</string>
+    <string name="tab_communities">Communities</string>
+    <string name="tab_calls">Calls</string>
+    <string name="tab_settings">Settings</string>
+    <string name="search_chats_hint">Search messages, people, groups, or communities</string>
+    <string name="new_chat">New chat</string>
+    <string name="my_status">My status</string>
+    <string name="add_status_subtitle">Tap to add status update (24h)</string>
+    <string name="empty_chats_title">No conversations yet</string>
+    <string name="empty_chats_subtitle">Tap the message button below to start a conversation or discover contacts.</string>
+    <string name="empty_search_title">No matching results</string>
+    <string name="empty_search_subtitle">Try another name, keyword, or clear your active filter.</string>
+    <string name="cd_app_logo">MakeChat logo</string>
+    <string name="cd_profile_avatar">Open profile and settings</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_camera">Open media picker</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_voice_call">Start voice call</string>
+    <string name="cd_video_call">Start video call</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_record_voice">Record voice message</string>
+    <string name="cd_attach_file">Attach media or files</string>
+    <string name="cd_emoji_picker">Toggle emoji keyboard</string>
+</resources>

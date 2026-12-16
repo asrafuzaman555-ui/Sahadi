@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">মেকচ্যাট</string>
+    <string name="app_name_bn">মেকচ্যাট</string>
+    <string name="app_tagline">সহজে যুক্ত হোন। স্বাধীনভাবে কথা বলুন।</string>
+    <string name="tab_chats">চ্যাট</string>
+    <string name="tab_updates">আপডেট</string>
+    <string name="tab_communities">কমিউনিটি</string>
+    <string name="tab_calls">কল</string>
+    <string name="tab_settings">সেটিংস</string>
+    <string name="search_chats_hint">মেসেজ, মানুষ, গ্রুপ বা কমিউনিটি খুঁজুন</string>
+    <string name="new_chat">নতুন চ্যাট</string>
+    <string name="my_status">আমার স্ট্যাটাস</string>
+    <string name="add_status_subtitle">স্ট্যাটাস যোগ করতে ট্যাপ করুন (২৪ ঘণ্টা)</string>
+    <string name="empty_chats_title">এখনও কোনো কথোপকথন নেই</string>
+    <string name="empty_chats_subtitle">কথোপকথন শুরু করতে নিচের মেসেজ বাটনে ট্যাপ করুন।</string>
+    <string name="empty_search_title">কোনো ফলাফল পাওয়া যায়নি</string>
+    <string name="empty_search_subtitle">অন্য নাম বা শব্দ দিয়ে চেষ্টা করুন।</string>
+</resources>
